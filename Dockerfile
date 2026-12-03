@@ -1,11 +1,16 @@
-FROM beevelop/base
+# syntax=docker/dockerfile:1
+# check=error=true
+ARG BASE_IMAGE=beevelop-base
 
-# Install OpenJDK 17 and clean up in a single layer
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-        openjdk-17-jdk-headless && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* && \
-    java -version
+FROM beevelop/base:latest@sha256:cf2a1aa182183e5992ea71ddb238b150c7bdd7d52f3a671559a45e0ae25fef18 AS beevelop-base
 
-ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+FROM ${BASE_IMAGE} AS java
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openjdk-17-jdk-headless \
+    && ln -s "$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")" /opt/java \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV JAVA_HOME=/opt/java
+
+HEALTHCHECK NONE

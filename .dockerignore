@@ -1,0 +1,3 @@
+# This image installs the JDK and copies no files from the build context.
+**
+!Dockerfile
