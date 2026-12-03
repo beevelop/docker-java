@@ -22,7 +22,7 @@ docker run --rm beevelop/java:latest java -version
 docker run --rm beevelop/java:latest javac -version
 ```
 
-Use a [release tag](https://github.com/beevelop/docker-java/releases) or an image digest for repeatable builds. The `latest` tag follows the default branch and `nightly` identifies scheduled builds.
+Use a [release tag](https://github.com/beevelop/docker-java/releases) or an image digest for repeatable builds. Default-branch builds and versioned releases update `latest`. Scheduled builds also publish `nightly`.
 
 ## Build and verify
 
