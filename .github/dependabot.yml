@@ -4,11 +4,21 @@ updates:
   directory: "/"
   schedule:
     interval: "daily"
+  assignees:
+    - "beevelop"
+  commit-message:
+    prefix: "ci"
+    include: "scope"
   open-pull-requests-limit: 1
 - package-ecosystem: "docker"
   directory: "/"
   schedule:
     interval: "daily"
+  assignees:
+    - "beevelop"
+  commit-message:
+    prefix: "build"
+    include: "scope"
   open-pull-requests-limit: 1
   cooldown:
     default-days: 3
