@@ -2,7 +2,7 @@
 # check=error=true
 ARG BASE_IMAGE=beevelop-base
 
-FROM beevelop/base:latest@sha256:e43b4d9b005dcd487786998a12a6ab6c4405df079f3f124be6d268eba176ea84 AS beevelop-base
+FROM beevelop/base:latest@sha256:b7fa3a0fb5354f501f3c1eec23172c181ea77cc1928575f7ce0d635884407ebd AS beevelop-base
 
 FROM ${BASE_IMAGE} AS java
 RUN apt-get update \
